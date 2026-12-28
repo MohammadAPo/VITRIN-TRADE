@@ -88,6 +88,8 @@ SRC=""
 if [ -s "$SCRIPT_DIR/../dashboard/index.html" ]; then
   SRC="$SCRIPT_DIR/../dashboard/index.html"; echo "   منبع: فایل داخل همین ریپو (dashboard/index.html)"
 elif [ -s /tmp/astra-dashboard.html ]; then
+  # اگر از پیش‌نمایش دانلود شده باشد، تگ badge محیط پیش‌نمایش حذف می‌شود (روی فایل تمیز بی‌اثر است)
+  sed -i 's|<script src="/\.__zcode/zcode-site\.js"[^>]*></script>||' /tmp/astra-dashboard.html || true
   SRC="/tmp/astra-dashboard.html"; echo "   منبع: /tmp/astra-dashboard.html"
 else
   echo "   دانلود از منبع پشتیبان: $DASH_FALLBACK_URL"
