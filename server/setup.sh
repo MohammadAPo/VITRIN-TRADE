@@ -194,7 +194,7 @@ say "۶/۷ راستی‌آزمایی نهایی"
 if [ "$SKIP_CHECKS" != "1" ]; then
   NOW_MAIN="$(main_code)"
   echo "   سایت اصلی بعد از تغییر: HTTP $NOW_MAIN"
-  [ "$$NOW_MAIN" = "$BASE_MAIN" ] || { rollback; die "کد سایت اصلی تغییر کرد ($BASE_MAIN ← $NOW_MAIN) — rollback انجام شد"; }
+  [ "$NOW_MAIN" = "$BASE_MAIN" ] || { rollback; die "کد سایت اصلی تغییر کرد ($BASE_MAIN ← $NOW_MAIN) — rollback انجام شد"; }
   DESK_CODE="$(curl -sk -o /tmp/astra-served-$TS.html -w '%{http_code}' --max-time 20 --resolve "$MAIN_HOST:443:127.0.0.1" "https://$MAIN_HOST/$PATH_URL/" 2>/dev/null || true)"
   if [ -z "$DESK_CODE" ] || [ "$DESK_CODE" = "000" ]; then
     DESK_CODE="$(curl -sk -o /tmp/astra-served-$TS.html -w '%{http_code}' --max-time 20 "https://$MAIN_HOST/$PATH_URL/" 2>/dev/null || true)"
